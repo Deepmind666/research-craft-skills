@@ -1,0 +1,6 @@
+interface:
+  display_name: "科研发现、精读与查新"
+  short_description: "从原文、数据或开放问题探索研究方向，区分已有工作、证据与猜想"
+  default_prompt: "用 $research-discovery 和我一起探索这个研究问题，按我的意图选择精读、查新或验证。"
+policy:
+  allow_implicit_invocation: true

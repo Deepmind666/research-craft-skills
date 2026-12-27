@@ -1,0 +1,6 @@
+interface:
+  display_name: "科研汇报与逐页讲稿"
+  short_description: "沿用已有版式，核实图表比较，写能对着每一页直接讲的原生备注"
+  default_prompt: "用 $research-ppt 审阅这份汇报，保留现有版式。按放映顺序看每张图，再写能直接讲的备注。"
+policy:
+  allow_implicit_invocation: true
