@@ -1,17 +1,19 @@
 # Research Craft Skills · 科研手艺
 
-[中文](README.md) · [Slide gallery and Chinese speaker notes](examples/README.md)
+[中文](README.md) · [All 24 slides and Chinese speaker notes](examples/README.md) · [Full-resolution contact sheet](examples/overview.png)
 
-**The bridge that carried the most weight gained less from folded edges.**
+**Retrieving five more passages found evidence for 140 more questions. Why did 30 fewer answers pass?**
 
-![A comparison of two spans and two edge treatments. All values are fictional.](examples/slide-02.png)
+A worked example in retrieval-augmented generation (RAG). To pass, an answer must be correct and cite the right passage. The manual, questions and counts are fictional, not a model benchmark.
 
-At a 20 cm span, the flat bridge held 60 g and the folded one held 100 g. That is a 40 g difference. At 15 cm, the folded bridge set the record at 110 g. But the flat bridge already held 90 g, leaving a gap of just 20 g.
+[![All 24 slides from the RAG case study, in presentation order](examples/overview.png)](examples/overview.png)
 
-This fictional example connects two independent, Chinese-first agent skills. Each works on its own.
+On [slide 21](examples/README.md#p21), two settings pass 615 and 614 questions. Only one question apart? Pair the answers: 23 regress and 22 improve. The net difference is one, but 45 decisions changed. The speaker notes guide the audience from the totals to those two cells.
 
-- [research-discovery](skills/research-discovery/SKILL.md) explores research ideas, reconstructs arguments from primary sources, checks novelty, and looks for observations that distinguish competing explanations. Try: *I can test only one more bridge. Which comparison would teach me the most, and what would remain unknown?*
-- [research-ppt](skills/research-ppt/SKILL.md) preserves an approved deck design, checks what the evidence supports, and writes speaker notes against the actual slide order. Try: *Keep every slide intact. Rewrite only the notes. Show me why the largest value and the largest gain occur in different rows.*
+- [research-discovery](skills/research-discovery/SKILL.md) helps explore ideas, read papers and assess novelty. Try: *An older manual changes the answer. How could I separate the effect of conflicting evidence from the effect of more text?*
+- [research-ppt](skills/research-ppt/SKILL.md) preserves the approved slide layouts and writes notes against the actual figures. Try: *Keep the deck intact. Rewrite only the speaker notes. Help the audience see why we need to review 45 questions.*
+
+[Recompute the example](examples/recount.py) with `python3 examples/recount.py`. The script constructs paired outcomes and checks the arithmetic; it does not run a model.
 
 ## Installation
 

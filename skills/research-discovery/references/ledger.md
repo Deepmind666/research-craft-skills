@@ -8,7 +8,7 @@
 export RESEARCH_DISCOVERY_HOME="$(mktemp -d)"
 python3 scripts/ledger.py template lead
 python3 scripts/ledger.py check - <<'JSON'
-{"id":"bridge-01","rev":0,"area":"结构","question":"折边的优势是否随跨度变化","state":"线索","public":[],"local":"虚构示例，尚未实测"}
+{"id":"rag-01","rev":0,"area":"文档问答","question":"等长替换旧版条款后，错误引用会减少吗","state":"线索","public":[],"local":"虚构示例，尚未实测"}
 JSON
 ```
 
@@ -16,9 +16,9 @@ JSON
 
 ```sh
 python3 scripts/ledger.py save "$RESEARCH_DISCOVERY_HOME/idea.json"
-python3 scripts/ledger.py list 跨度
-python3 scripts/ledger.py show bridge-01
-python3 scripts/ledger.py history bridge-01
+python3 scripts/ledger.py list 旧版
+python3 scripts/ledger.py show rag-01
+python3 scripts/ledger.py history rag-01
 ```
 
 - `template lead` 生成最短线索；`template` 给完整字段。新记录 `rev` 为 0，更新前先 `show`，带着看到的版本号提交。每次 `save` 都在 `index.sqlite3` 中追加一个版本。若冲突，重读、合并，不能盲目重试。
