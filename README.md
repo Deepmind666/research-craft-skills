@@ -46,3 +46,9 @@
 - [把两种解释分开](skills/research-discovery/references/probe.md)：不再多跑一档段落数，改做等长替换，看看哪一种解释先站不住脚。
 - [判断论文能支持什么](skills/research-discovery/references/reading.md)：比较研究对象、成立条件和已有证据，保留原文位置与未核部分。
 - [复算示例里的数字](examples/recount.py)：运行 `python3 examples/recount.py`，核对六档合格数、逐题变化和持平条件。脚本只做计数，不调用模型。
+
+## 开源许可
+
+- **Skill、代码及其文档：** [MIT](LICENSE)。允许自由使用、修改和再分发（含商业用途），保留版权与许可声明即可。
+- **脱敏 PPT、图表、讲稿与合成数据：** [CC BY 4.0](examples/LICENSE.md)。允许复制、改编与分享（含商业用途），注明来源、许可及修改情况。
+- 第三方素材沿用其原有许可；授权仅限本公开仓库有权授权的原创内容，不涉及未公开科研项目或真实实验数据。

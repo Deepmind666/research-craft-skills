@@ -28,3 +28,9 @@ On [slide 21](examples/README.md#p21), two settings pass 615 and 614 questions. 
 Download and extract the repository ZIP. Copy either complete folder under `skills/` into the skills directory supported by your agent, for example `~/.agents/skills/`. Back up an existing installation before replacing it. Reload skills, start a new session and invoke `$research-discovery` or `$research-ppt`. Without a skill loader, use the Markdown guides directly.
 
 The optional Python 3.9+ scripts use only the standard library. The PPTX checker reads the file locally and flags likely review points, not factual errors. The optional SQLite ledger requires a separate private directory via `RESEARCH_DISCOVERY_HOME` and writes only on `save`. Neither script makes network requests. Actual slide editing and online literature searches require compatible tools in your environment.
+
+## License
+
+- **Skills, code, and their documentation:** [MIT](LICENSE). Use, modify, and redistribute, including commercially, while retaining the copyright and license notices.
+- **Sanitized presentations, figures, speaker notes, and synthetic data:** [CC BY 4.0](examples/LICENSE.md). Copy, adapt, and share, including commercially, with attribution, a license link, and an indication of changes.
+- Third-party materials retain their own terms. These licenses only cover original material in this public repository that the licensor has rights to license, not unpublished research or private experiment data.
