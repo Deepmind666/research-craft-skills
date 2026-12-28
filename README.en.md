@@ -2,11 +2,15 @@
 
 [中文](README.md) · [All 24 slides and Chinese speaker notes](examples/README.md) · [Full-resolution contact sheet](examples/overview.png)
 
-## Editable vLLM example
+## Editable vLLM technical briefing (20 slides)
 
-[Eight slides and Chinese speaker notes](examples/vllm-prefix-cache/README.md) · [Downloadable PowerPoint](examples/vllm-prefix-cache/vllm-prefix-cache.pptx) · [Reproduce the figures](examples/vllm-prefix-cache/example.py)
+[Download the PowerPoint with Chinese speaker notes](examples/vllm-template/vllm-technical-brief.pptx) · [Slide previews](examples/vllm-template/README.md)
 
-A worked example of prefix reuse in document Q&A. It compares prompt order, complete cache blocks, follow-up turns, time to first token and end-to-end latency. The token sequences are synthetic and the timings are illustrative calculations. No benchmark results are claimed.
+[![20-slide vLLM technical briefing](examples/vllm-template/overview.jpg)](examples/vllm-template/README.md)
+
+A complete system-research briefing layout, from architecture and mechanisms to experiment configuration, endpoint and stage charts, cross-scenario analysis and next steps. All plotted data are independently synthesized; placeholders are not benchmark results.
+
+[Alternative eight-slide prefix-cache example](examples/vllm-prefix-cache/README.md)
 
 ## Evidence selection in RAG
 

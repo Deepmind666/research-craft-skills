@@ -2,13 +2,13 @@
 
 [English](README.en.md) · [科研选题与查新](skills/research-discovery/SKILL.md) · [科研 PPT 与讲稿](skills/research-ppt/SKILL.md) · [24 页大图与逐页讲稿](examples/README.md)
 
-## vLLM 前缀缓存的可编辑示例
+## vLLM 技术汇报 · 20 页可编辑示例
 
-同一份手册放在问题之前和之后，第二问需要计算的 Token 数为什么会不同？这套 8 页示例从输入顺序讲到完整缓存块，再比较多轮追问、TTFT 和 E2E。输入为独立构造的 Token 序列，时间为示例推算。
+沿用真实技术汇报的版式，完整展示目录、架构与机制图、实验配置、端到端及分阶段曲线、跨场景分析和后续工作。图表使用独立构造的合成数据，表中 `***` 和 `×××` 为占位符，不代表实测。
 
-[![第 3 页，两种输入顺序下的 KV 复用](examples/vllm-prefix-cache/slide-03.png)](examples/vllm-prefix-cache/README.md)
+[![20 页 vLLM 技术汇报示例](examples/vllm-template/overview.jpg)](examples/vllm-template/README.md)
 
-[可编辑 PPTX](examples/vllm-prefix-cache/vllm-prefix-cache.pptx) · [逐页大图及讲稿](examples/vllm-prefix-cache/README.md) · [公式、复算和实测方法](examples/vllm-prefix-cache/README.md#method)
+[下载可编辑 PPTX（含全部备注）](examples/vllm-template/vllm-technical-brief.pptx) · [代表性页面预览](examples/vllm-template/README.md) · [另一个 8 页前缀缓存机制示例](examples/vllm-prefix-cache/README.md)
 
 ## RAG 问答中的证据选择
 
