@@ -22,7 +22,7 @@ def short(t):
 def extract(root, height):
     """Prefer meaningful role names. Fall back to wide text in top/bottom bands."""
     title = lead = conclusion = ''
-    top, bottom = [], []
+    top, bottom, headings = [], [], []
     for sp in root.findall('./{*}cSld/{*}spTree/{*}sp'):
         v = short(text(sp))
         if not v:
@@ -37,13 +37,17 @@ def extract(root, height):
             lead = v
         elif name in ('conclusion','阶段总结','页面结论','实验结论','结论栏','总结句'):
             conclusion = v
-        elif len(v) >= 12:
+        else:
             off = sp.find('./{*}spPr/{*}xfrm/{*}off')
             if off is not None:
                 y = int(off.get('y')) / height
-                if .075 <= y <= .17: top.append(v)
-                if .80 <= y <= .94: bottom.append(v)
-    return title, lead or max(top,key=len,default=''), conclusion or max(bottom,key=len,default='')
+                if len(v) >= 4 and 0 <= y < .075:
+                    headings.append((y, v))
+                if len(v) >= 12:
+                    if .075 <= y <= .17: top.append(v)
+                    if .80 <= y <= .94: bottom.append(v)
+    fallback = min(headings, key=lambda item: (item[0], -len(item[1])))[1] if headings else ''
+    return title or fallback, lead or max(top,key=len,default=''), conclusion or max(bottom,key=len,default='')
 
 def flags(title, lead, conclusion, notes, body):
     if not lead and not conclusion:

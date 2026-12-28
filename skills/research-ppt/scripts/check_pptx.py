@@ -159,25 +159,27 @@ def audit(args):
                 warnings.append(label + '隐藏页，放映会跳过')
             if compact(notes):
                 counts['notes'] += 1
-            else:
+            elif args.notes == 'required':
                 errors.append(label + '缺少原生演讲者备注')
             if extra:
                 warnings.append(label + '备注区域另有非正文文本框')
             for kind, value in [('正文', body), ('备注', notes + '\n' + extra)]:
-                if QUESTION.search(value):
-                    errors.append(label + kind + '含问号')
+                if args.profile == 'meeting' and QUESTION.search(value):
+                    errors.append(label + kind + '含问号（严格例会规则）')
                 if INTERNAL.search(value):
-                    errors.append(label + kind + '含讲稿、备答或内部提示标记')
+                    (errors if args.profile == 'meeting' else warnings).append(
+                        label + kind + '含讲稿、问答或内部提示标记，核对是否与受众和用途相符')
                 if kind == '备注' and NOTES_META.search(value):
-                    errors.append(label + '备注疑含来源索引、页码、链接或文件路径')
+                    (errors if args.profile == 'meeting' else warnings).append(
+                        label + '备注疑含来源索引、页码、链接或文件路径，核对是否适当')
                 if excluded and any(term in compact(value) for term in excluded):
                     errors.append(label + kind + '命中排除词')
             for i, table in enumerate(root.findall('.//{*}tbl'), 1):
                 counts['tables'] += 1
                 for r, row in enumerate(table.findall('./{*}tr'), 1):
                     for c, cell in enumerate(row.findall('./{*}tc'), 1):
-                        if TABLE_STOP.search(text(cell)):
-                            errors.append(label + '表 %d 第 %d 行第 %d 列含句号或问号' % (i, r, c))
+                        if args.profile == 'meeting' and TABLE_STOP.search(text(cell)):
+                            errors.append(label + '表 %d 第 %d 行第 %d 列含句号或问号（严格例会规则）' % (i, r, c))
         if any(re.match(r'ppt/(?:comments|threadedComments)/.*\.xml$', n, re.I) for n in z.namelist()):
             warnings.append('检测到批注文件，需逐条核对可见内容')
         if args.align:
@@ -188,6 +190,7 @@ def audit(args):
                 errors.append('备注及文档属性以外另有 %d 个部件变化，需核对另存、引用或页面变更' % delta)
             else:
                 print('对照：除备注和文档属性外，其他文件部件逐字节一致')
+    print(f'检查模式: {args.profile}; 备注: {args.notes}')
     print('原生备注 {}/{} 页，原生表格 {} 张；文本或结构标记 {} 项，人工复核 {} 项'.format(
           counts['notes'], len(slides), counts['tables'], len(errors), len(warnings)))
     for message in errors:
@@ -200,6 +203,10 @@ def audit(args):
 def main():
     parser = argparse.ArgumentParser(description='只读检查原生正文、表格、备注及隐藏页；不检查图片内文字、事实或视觉布局。')
     parser.add_argument('file', type=Path)
+    parser.add_argument('--profile', choices=('general', 'meeting'), default='general',
+                        help='general 允许完整句子、提问与正式引用；meeting 采用严格例会短句规范')
+    parser.add_argument('--notes', choices=('required', 'optional'), default='required',
+                        help='默认要求原生备注；明确不需要讲稿时可设 optional')
     parser.add_argument('--align', action='store_true', help='复核可见页的重复备注和邻页数字，不输出原文')
     parser.add_argument('--exclude', action='append', default=[], help='排除词，可多次使用；忽略空白和大小写')
     parser.add_argument('--notes-only-against', type=Path, help='只改备注时，对照原稿的非备注部件')

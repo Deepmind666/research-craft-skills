@@ -1,15 +1,11 @@
 # 科研汇报与逐页讲稿 · Research PPT
 
-[使用说明](SKILL.md) · [版式与讲稿改写](references/meeting-style.md) · [逐页大图与讲稿](../../examples/README.md) · [返回仓库首页](../../README.md)
+[核心 Skill](SKILL.md) · [通用视觉设计](references/visual-design.md) · [技术证据与图表](references/technical-brief.md) · [文字与逐页讲稿](references/writing-and-notes.md) · [PPT Master 协作](references/ppt-master-integration.md)
 
-**RAG 文档问答中的证据选择**　24 页构造示例，非模型实测。点击总览放大。
+支持指定原稿的无关页保留、任意原生模板适配、从零设计、美化、审稿和原生讲稿编辑。一个示例不代表唯一风格；不同受众、语言、画布和内容使用各自合适的构图、字号与视觉规则。
 
-[![从封面、进度框、流程与对照，到分组小图、逐题核对和后续实验的 24 页缩略图](../../examples/overview.png)](../../examples/overview.png)
+[![20 页 vLLM 脱敏技术汇报](../../examples/vllm-template/overview.jpg)](../../examples/vllm-template/README.md)
 
-[目录与进度](../../examples/README.md#p02) · [流程](../../examples/README.md#p04) · [双栏对照](../../examples/README.md#p05) · [侧栏特写](../../examples/README.md#p07) · [分组曲线](../../examples/README.md#p15) · [双表联读](../../examples/README.md#p21) · [收尾](../../examples/README.md#p24)
+[下载完整可编辑示例（包括备注）](../../examples/vllm-template/vllm-technical-brief.pptx) · [返回仓库](../../README.md)
 
-## 一份答案的数值对了，出处就对了吗？
-
-[![两张卡的镜像容量与单卡上限](../../examples/slide-18.png)](../../examples/slide-18.png)
-
-> 两张一百二十八 GB 的卡做镜像，题目问可用容量。前一份引用的是镜像规则，说明两张卡存同一份内容。后一份引的却是设备能装多大的卡。把两张卡都换成六十四 GB，设备上限不会变，可用容量却会变。这样一换，就能看出哪句话真正回答了问题。
+图表曲线为合成数据、表格为占位示例。单独安装时可在仓库查阅公开示例，实际制作使用用户授权的材料和选定模板。
