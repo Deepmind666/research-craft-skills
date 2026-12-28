@@ -2,6 +2,16 @@
 
 [English](README.en.md) · [科研选题与查新](skills/research-discovery/SKILL.md) · [科研 PPT 与讲稿](skills/research-ppt/SKILL.md) · [24 页大图与逐页讲稿](examples/README.md)
 
+## vLLM 前缀缓存的可编辑示例
+
+同一份手册放在问题之前和之后，第二问需要计算的 Token 数为什么会不同？这套 8 页示例从输入顺序讲到完整缓存块，再比较多轮追问、TTFT 和 E2E。输入为独立构造的 Token 序列，时间为示例推算。
+
+[![第 3 页，两种输入顺序下的 KV 复用](examples/vllm-prefix-cache/slide-03.png)](examples/vllm-prefix-cache/README.md)
+
+[可编辑 PPTX](examples/vllm-prefix-cache/vllm-prefix-cache.pptx) · [逐页大图及讲稿](examples/vllm-prefix-cache/README.md) · [公式、复算和实测方法](examples/vllm-prefix-cache/README.md#method)
+
+## RAG 问答中的证据选择
+
 **给模型多看五段手册，检索多命中 140 题，为什么合格回答反倒少了 30 份？**
 
 一套 RAG 文档问答汇报，从一条引错版本的录像说明，讲到 1,000 道题的逐题对照。手册、问题和数字均为构造示例，不是模型实测。

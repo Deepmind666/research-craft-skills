@@ -2,6 +2,14 @@
 
 [中文](README.md) · [All 24 slides and Chinese speaker notes](examples/README.md) · [Full-resolution contact sheet](examples/overview.png)
 
+## Editable vLLM example
+
+[Eight slides and Chinese speaker notes](examples/vllm-prefix-cache/README.md) · [Downloadable PowerPoint](examples/vllm-prefix-cache/vllm-prefix-cache.pptx) · [Reproduce the figures](examples/vllm-prefix-cache/example.py)
+
+A worked example of prefix reuse in document Q&A. It compares prompt order, complete cache blocks, follow-up turns, time to first token and end-to-end latency. The token sequences are synthetic and the timings are illustrative calculations. No benchmark results are claimed.
+
+## Evidence selection in RAG
+
 **Retrieving five more passages found evidence for 140 more questions. Why did 30 fewer answers pass?**
 
 A worked example in retrieval-augmented generation (RAG). To pass, an answer must be correct and cite the right passage. The manual, questions and counts are fictional, not a model benchmark.
